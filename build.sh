@@ -5,11 +5,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 WORK="$HOME/.j5tools"; mkdir -p "$WORK"
 
-echo "==> 1/5 Java 17"
-if ! java -version 2>&1 | grep -q '"17'; then
-  sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless unzip >/dev/null
-  export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))
+echo "==> 1/5 Java"
+JV=$(java -version 2>&1 | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -1 || true)
+if [ -z "$JV" ] || [ "$JV" -lt 17 ]; then
+  for d in /usr/local/sdkman/candidates/java/* /usr/lib/jvm/*; do
+    if [ -x "$d/bin/java" ] && "$d/bin/java" -version 2>&1 | grep -qE 'version "(1[7-9]|2[0-9])'; then export JAVA_HOME="$d"; export PATH="$d/bin:$PATH"; break; fi
+  done
 fi
+java -version 2>&1 | head -1
 
 echo "==> 2/5 Android SDK"
 export ANDROID_HOME="$WORK/android-sdk"

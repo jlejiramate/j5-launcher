@@ -33,7 +33,21 @@ if [ ! -x "$WORK/gradle-8.10.2/bin/gradle" ]; then
 fi
 
 echo "==> 4/5 Building APK (5-10 min)"
-"$WORK/gradle-8.10.2/bin/gradle" assembleRelease --no-daemon -q
+if ! "$WORK/gradle-8.10.2/bin/gradle" assembleRelease --no-daemon --stacktrace > build-log.txt 2>&1; then
+  echo "BUILD FAILED - sending log to Claude..."
+  git fetch -q origin logs 2>/dev/null || true
+  cp build-log.txt /tmp/build-log.txt
+  git stash -q -u || true
+  git checkout -q -B logs
+  git rm -rq --cached . >/dev/null 2>&1 || true
+  cp /tmp/build-log.txt build-log.txt
+  git add -f build-log.txt
+  git -c user.name=j5 -c user.email=j5@local commit -qm "build log $(date +%H:%M)"
+  git push -q -f origin logs
+  git checkout -q -f main; git stash pop -q 2>/dev/null || true
+  echo "Log sent. Tell Claude: ส่ง log แล้ว"
+  exit 1
+fi
 APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
 cp "$APK" J5Launcher.apk
 

@@ -24,6 +24,8 @@ object Prefs {
     var homeAddr by mutableStateOf("")
     var workAddr by mutableStateOf("")
     var recent by mutableStateOf("")
+    var iconStyle by mutableStateOf("carplay")   // carplay | original
+    var iconPack by mutableStateOf("")          // package of an installed icon pack, or ""
     var onboarded by mutableStateOf(false)
     var lastLat by mutableStateOf(13.7563)
     var lastLon by mutableStateOf(100.5018)
@@ -44,6 +46,8 @@ object Prefs {
         homeAddr = sp.getString("homeAddr", "")!!
         workAddr = sp.getString("workAddr", "")!!
         recent = sp.getString("recent", "")!!
+        iconStyle = sp.getString("iconStyle", iconStyle)!!
+        iconPack = sp.getString("iconPack", "")!!
         onboarded = sp.getBoolean("onboarded", false)
         lastLat = sp.getFloat("lastLat", lastLat.toFloat()).toDouble()
         lastLon = sp.getFloat("lastLon", lastLon.toFloat()).toDouble()
@@ -57,6 +61,7 @@ object Prefs {
             .putString("navApp", navApp).putString("lang", lang).putBoolean("autoDrive", autoDrive)
             .putString("dock", dock.joinToString(",")).putString("pairs", pairs.joinToString(","))
             .putString("homeAddr", homeAddr).putString("workAddr", workAddr).putString("recent", recent)
+            .putString("iconStyle", iconStyle).putString("iconPack", iconPack)
             .putBoolean("onboarded", onboarded)
             .putFloat("lastLat", lastLat.toFloat()).putFloat("lastLon", lastLon.toFloat())
             .apply()

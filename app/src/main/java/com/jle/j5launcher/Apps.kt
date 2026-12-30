@@ -12,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.core.graphics.drawable.toBitmap
 
 data class AppInfo(val label: String, val pkg: String, val icon: ImageBitmap)
 
@@ -34,7 +33,7 @@ object Apps {
             .map {
                 AppInfo(
                     it.loadLabel(pm).toString(), it.activityInfo.packageName,
-                    it.loadIcon(pm).toBitmap(144, 144).asImageBitmap()
+                    Icons.render(ctx, it).asImageBitmap()
                 )
             }
             .distinctBy { it.pkg }

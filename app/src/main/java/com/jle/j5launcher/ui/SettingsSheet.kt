@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,6 +61,17 @@ fun SettingsSheet(u: U, onClose: () -> Unit, onAddr: (String) -> Unit) {
                 }
                 Item(u, null, Ic.home, tr("ที่อยู่บ้าน", "Home address"), Prefs.homeAddr.ifBlank { tr("ยังไม่ได้ตั้ง", "Not set") }) { Pill(u, tr("แก้ไข", "Edit"), null) { onAddr("home") } }
                 Item(u, null, Ic.work, tr("ที่อยู่ที่ทำงาน", "Work address"), Prefs.workAddr.ifBlank { tr("ยังไม่ได้ตั้ง", "Not set") }) { Pill(u, tr("แก้ไข", "Edit"), null) { onAddr("work") } }
+            }
+            Group(u, tr("ไอคอนแอป", "App icons")) {
+                Item(u, Color(0xFFFF9F0A), null, tr("รูปแบบไอคอน", "Icon style"), tr("ไอคอนทุกแอปเป็นสี่เหลี่ยมมนขนาดเท่ากัน", "Every icon as an equal rounded square")) {
+                    Seg(u, listOf("carplay" to "CarPlay", "original" to tr("ต้นฉบับ", "Original")), Prefs.iconStyle) { v -> Prefs.set { iconStyle = v }; Apps.load(ctx) }
+                }
+                val packs = remember { Icons.installedPacks(ctx) }
+                Item(u, Color(0xFFBF5AF2), null, tr("Icon pack", "Icon pack"),
+                    if (packs.isEmpty()) tr("ยังไม่มี icon pack ในกล่อง · ติดตั้งจาก Play Store ได้", "No icon pack installed · get one from Play Store") else null) {
+                    if (packs.isNotEmpty())
+                        Seg(u, listOf("" to tr("ไม่ใช้", "None")) + packs.take(3).map { it.pkg to it.label.take(14) }, Prefs.iconPack) { v -> Prefs.set { iconPack = v }; Apps.load(ctx) }
+                }
             }
             Group(u, tr("ทั่วไป", "General")) {
                 Item(u, Color(0xFF0A84FF), null, tr("ภาษา", "Language")) {

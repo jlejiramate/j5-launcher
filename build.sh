@@ -5,13 +5,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 WORK="$HOME/.j5tools"; mkdir -p "$WORK"
 
-echo "==> 1/5 Java"
-JV=$(java -version 2>&1 | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -1 || true)
-if [ -z "$JV" ] || [ "$JV" -lt 17 ]; then
-  for d in /usr/local/sdkman/candidates/java/* /usr/lib/jvm/*; do
-    if [ -x "$d/bin/java" ] && "$d/bin/java" -version 2>&1 | grep -qE 'version "(1[7-9]|2[0-9])'; then export JAVA_HOME="$d"; export PATH="$d/bin:$PATH"; break; fi
-  done
+echo "==> 1/5 Java 17"
+JDK="$WORK/jdk17"
+if [ ! -x "$JDK/bin/java" ]; then
+  mkdir -p "$JDK"
+  curl -sL "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar -xz -C "$JDK" --strip-components=1
 fi
+export JAVA_HOME="$JDK"; export PATH="$JDK/bin:$PATH"
 java -version 2>&1 | head -1
 
 echo "==> 2/5 Android SDK"

@@ -24,6 +24,7 @@ object Prefs {
     var homeAddr by mutableStateOf("")
     var workAddr by mutableStateOf("")
     var recent by mutableStateOf("")
+    var startSplit by mutableStateOf(true)       // open nav app in split screen when the box starts
     var iconStyle by mutableStateOf("carplay")   // carplay | original
     var iconPack by mutableStateOf("")          // package of an installed icon pack, or ""
     var onboarded by mutableStateOf(false)
@@ -46,6 +47,7 @@ object Prefs {
         homeAddr = sp.getString("homeAddr", "")!!
         workAddr = sp.getString("workAddr", "")!!
         recent = sp.getString("recent", "")!!
+        startSplit = sp.getBoolean("startSplit", startSplit)
         iconStyle = sp.getString("iconStyle", iconStyle)!!
         iconPack = sp.getString("iconPack", "")!!
         onboarded = sp.getBoolean("onboarded", false)
@@ -61,7 +63,7 @@ object Prefs {
             .putString("navApp", navApp).putString("lang", lang).putBoolean("autoDrive", autoDrive)
             .putString("dock", dock.joinToString(",")).putString("pairs", pairs.joinToString(","))
             .putString("homeAddr", homeAddr).putString("workAddr", workAddr).putString("recent", recent)
-            .putString("iconStyle", iconStyle).putString("iconPack", iconPack)
+            .putBoolean("startSplit", startSplit).putString("iconStyle", iconStyle).putString("iconPack", iconPack)
             .putBoolean("onboarded", onboarded)
             .putFloat("lastLat", lastLat.toFloat()).putFloat("lastLon", lastLon.toFloat())
             .apply()

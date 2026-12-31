@@ -56,6 +56,9 @@ fun SettingsSheet(u: U, onClose: () -> Unit, onAddr: (String) -> Unit) {
                 Item(u, Color(0xFFFF3B30), null, tr("เตือนเมื่อเกิน (กม./ชม.)", "Warn above (km/h)"), tr("แถบความเร็วเปลี่ยนเป็นสีส้ม", "Speed bar turns orange")) {
                     Stepper(u, Prefs.speedLimit, step = 10) { v -> Prefs.set { speedLimit = v.coerceIn(60, 160) } }
                 }
+                Item(u, Color(0xFF0A84FF), null, tr("เปิดเครื่องแล้วแบ่งจอแผนที่ทันที", "Start in split screen with map"), tr("แอปนำทางอยู่บน · launcher อยู่ล่าง", "Nav app on top · launcher below")) {
+                    Toggle(u, Prefs.startSplit) { v -> Prefs.set { startSplit = v } }
+                }
                 Item(u, Color(0xFF3E6AE1), null, tr("เข้าโหมดขับเมื่อเริ่มนำทาง", "Split screen when navigating")) {
                     Toggle(u, Prefs.autoDrive) { v -> Prefs.set { autoDrive = v } }
                 }
